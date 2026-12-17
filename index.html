@@ -48,8 +48,7 @@ dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:800}
 /* Signature dishes in the sign's clover frame */
 .dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .dishes li{display:grid;gap:14px}
-.frame{position:relative}.frame svg{display:block;width:100%}
-.frame small{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);background:var(--flag);font-size:13px;padding:1px 8px;white-space:nowrap}
+.frame svg{display:block;width:100%}
 .dishes b{display:block;font-size:20px;margin-top:4px}.dishes p{margin:2px 0 0}
 
 /* Order sheet */
@@ -65,6 +64,12 @@ dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:800}
 .room{background:var(--banner);color:#fff}
 .room .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:center}
 .slot{order:2;aspect-ratio:3/2;background:#7c1613;display:grid;place-items:center;text-align:center;padding:20px}
+.courses{order:3;grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.course{background:#fff;color:var(--ink);padding:26px 24px}.course h4{font:400 28px/1.2 "Do Hyeon",sans-serif;margin:0}
+.course>b{display:block;font-size:22px;color:var(--banner);margin:4px 0 14px}.course dl{margin:0}
+.course dl div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.course dd{font-weight:400}.course p:last-child{margin:0}
+.eat{margin-top:44px;border-top:2px solid var(--ink);padding-top:26px}.eat ol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 32px;margin:14px 0 0;padding:0;list-style:none}
+.eat li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}.eat li span{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
 .way{display:grid;grid-template-columns:1fr 1fr;gap:40px}.way h3{margin-bottom:8px}
 footer{background:var(--ink);color:#fff;padding-block:30px}
 .bar{position:fixed;inset:auto 0 0;z-index:2;display:grid;grid-template-columns:1fr 1.2fr 1.5fr;background:#fff;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0)}
@@ -77,12 +82,12 @@ footer{background:var(--ink);color:#fff;padding-block:30px}
 .say{padding-block:32px 0}.steamer{margin:8px -40px -46%}
 .facts dl{grid-template-columns:1fr 1fr}
 .dishes{grid-template-columns:1fr;gap:20px}.dishes li{grid-template-columns:132px 1fr;align-items:center;gap:18px}
-.sheet{columns:1}.slot{order:0}}
+.sheet{columns:1}.slot{order:0}.courses,.eat ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sign svg{animation:none}}
 </style>
 </head>
 <body>
-<div class="draft">시안입니다. 노란색은 확인하거나 사진을 넣을 부분입니다.</div>
+<div class="draft">시안입니다. 노란색은 아직 확인이 필요한 부분이에요.</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="clover" d="M50 2C64 2 71 10 74 20Q75 25 80 26C90 29 98 36 98 50C98 64 90 71 80 74Q75 75 74 80C71 90 64 98 50 98C36 98 29 90 26 80Q25 75 20 74C10 71 2 64 2 50C2 36 10 29 20 26Q25 25 26 20C29 10 36 2 50 2Z"/>
@@ -113,14 +118,19 @@ footer{background:var(--ink);color:#fff;padding-block:30px}
 
 <main>
 <section class="block"><div class="wrap"><h2 style="margin-bottom:8px">뭐부터 먹을까요?</h2><p style="margin-bottom:26px">처음 오셨다면 대표 메뉴 세 가지부터 추천해요.</p><ul class="dishes">
-<li><div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true"><g clip-path="url(#cut)"><rect width="100" height="100" fill="#1d1a18"/><use href="#basket" transform="translate(50 50) scale(.3)"/></g></svg><small>사진 교체</small></div><div><h3>소룡포</h3><p>얇은 피 속에 육즙이 가득해요. 뜨거우니 호호 불어 드세요!</p><b>7,900원</b></div></li>
-<li><div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true"><g clip-path="url(#cut)"><rect width="100" height="100" fill="#a8231d"/><ellipse cx="50" cy="50" rx="43" ry="35" fill="#fff"/><g id="egg"><ellipse cx="33" cy="50" rx="11" ry="19" fill="#3a2036"/><ellipse cx="34" cy="50" rx="8.5" ry="16" fill="#f0cf93"/><ellipse cx="34" cy="50" rx="5" ry="10" fill="#f19a6b"/><path d="M27 43l13 5M27 51l14 5" stroke="#5a2412" stroke-width="2" stroke-linecap="round"/><path d="M33 40l3 2M31 58l3 1" stroke="#4f9a4a" stroke-width="2.4" stroke-linecap="round"/></g><use href="#egg" x="16"/><use href="#egg" x="32"/></g></svg><small>사진 교체</small></div><div><h3>가지새우튀김</h3><p>겉은 바삭, 속은 촉촉! 탱글한 새우도 쏙 넣었어요.</p><b>9,500원</b></div></li>
-<li><div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true"><g clip-path="url(#cut)"><rect width="100" height="100" fill="#e3ad57"/><circle cx="50" cy="50" r="40" fill="#fff"/><circle cx="50" cy="50" r="34" fill="#f3d58f"/><g fill="none" stroke="#fff4cf" stroke-width="2.6" stroke-linecap="round"><path d="M24 58c14-14 26 8 50-5M25 64c16-12 28 8 46-2M30 70c12-10 24 6 38-1M22 52c12-12 22 4 34-3"/></g><g fill="#fffaf0" stroke="#dcc6a0" stroke-width="1"><path d="M34 32c8-5 15 0 14 7-1 8-14 9-17 2-1-3 0-7 3-9zM55 27c8-3 14 3 12 9-2 7-13 7-16 1-1-4 1-8 4-10zM60 43c7-4 14 0 13 7-2 7-13 7-16 1-1-3 0-6 3-8z"/></g><path d="M40 46l5 2M52 42l3 4M66 58l4 1" stroke="#4f9a4a" stroke-width="2.6" stroke-linecap="round"/></g></svg><small>사진 교체</small></div><div><h3>완탕면</h3><p>맑은 국물에 새우 완탕을 담았어요. 속이 따뜻해져요.</p><b>11,000원</b></div></li>
-</ul></div></section>
+<li><div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true"><g clip-path="url(#cut)"><rect width="100" height="100" fill="#1d1a18"/><use href="#basket" transform="translate(50 50) scale(.3)"/></g></svg></div><div><h3>소룡포</h3><p>얇은 피 속에 육즙이 가득해요. 뜨거우니 호호 불어 드세요!</p><b>7,900원</b></div></li>
+<li><div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true"><g clip-path="url(#cut)"><rect width="100" height="100" fill="#a8231d"/><ellipse cx="50" cy="50" rx="43" ry="35" fill="#fff"/><g id="egg"><ellipse cx="33" cy="50" rx="11" ry="19" fill="#3a2036"/><ellipse cx="34" cy="50" rx="8.5" ry="16" fill="#f0cf93"/><ellipse cx="34" cy="50" rx="5" ry="10" fill="#f19a6b"/><path d="M27 43l13 5M27 51l14 5" stroke="#5a2412" stroke-width="2" stroke-linecap="round"/><path d="M33 40l3 2M31 58l3 1" stroke="#4f9a4a" stroke-width="2.4" stroke-linecap="round"/></g><use href="#egg" x="16"/><use href="#egg" x="32"/></g></svg></div><div><h3>가지새우튀김</h3><p>겉은 바삭, 속은 촉촉! 탱글한 새우도 쏙 넣었어요.</p><b>9,500원</b></div></li>
+<li><div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true"><g clip-path="url(#cut)"><rect width="100" height="100" fill="#e3ad57"/><circle cx="50" cy="50" r="40" fill="#fff"/><circle cx="50" cy="50" r="34" fill="#f3d58f"/><g fill="none" stroke="#fff4cf" stroke-width="2.6" stroke-linecap="round"><path d="M24 58c14-14 26 8 50-5M25 64c16-12 28 8 46-2M30 70c12-10 24 6 38-1M22 52c12-12 22 4 34-3"/></g><g fill="#fffaf0" stroke="#dcc6a0" stroke-width="1"><path d="M34 32c8-5 15 0 14 7-1 8-14 9-17 2-1-3 0-7 3-9zM55 27c8-3 14 3 12 9-2 7-13 7-16 1-1-4 1-8 4-10zM60 43c7-4 14 0 13 7-2 7-13 7-16 1-1-3 0-6 3-8z"/></g><path d="M40 46l5 2M52 42l3 4M66 58l4 1" stroke="#4f9a4a" stroke-width="2.6" stroke-linecap="round"/></g></svg></div><div><h3>완탕면</h3><p>맑은 국물에 새우 완탕을 담았어요. 속이 따뜻해져요.</p><b>11,000원</b></div></li>
+</ul>
+<div class="eat"><h3>소룡포, 이렇게 드시면 더 맛있어요</h3><ol>
+<li><span>1</span>살짝 들어 숟가락에 올려 주세요.</li>
+<li><span>2</span>육즙부터 호로록 마셔요.</li>
+<li><span>3</span>흑식초에 콕 찍어 한입에 쏙!</li></ol></div>
+</div></section>
 
 <section id="menu" class="block" style="padding-top:0"><div class="wrap"><h2>메뉴와 가격</h2>
 <p>먹고 싶은 메뉴를 콕콕 골라 보세요. 얼마인지 바로 알려 드려요!<br>주문은 매장에서 도와드릴게요.</p>
-<p><mark>카카오맵에 나온 메뉴입니다. 실제 메뉴판과 맞춰야 합니다.</mark></p>
+<p><mark>카카오맵과 네이버에 나온 메뉴입니다. 실제 메뉴판과 맞춰야 합니다.</mark></p>
 <form class="sheet" autocomplete="off">
 <section><h3>딤섬</h3>
 <label><input type="checkbox" value="7900"><span>소룡포<small>얇은 피 안에 돼지고기와 육즙</small></span><b>7,900원</b></label>
@@ -157,11 +167,12 @@ footer{background:var(--ink);color:#fff;padding-block:30px}
 <label><input type="checkbox" value="19000"><span>마늘새우가리비찜</span><b>19,000원</b></label>
 </section>
 <section><h3>세트</h3>
-<label><input type="checkbox" value="13000"><span>딤타오 세트<small><mark>구성 확인 필요</mark></small></span><b>13,000원</b></label>
+<label><input type="checkbox" value="13000"><span>딤타오 세트<small>딤섬 3종, 가지튀김, 완탕면 또는 차슈덮밥</small></span><b>13,000원</b></label>
 <label><input type="checkbox" value="29900"><span>평일 점심 BEST 2인 세트<small><mark>구성 확인 필요</mark></small></span><b>29,900원</b></label>
-<label><input type="checkbox" value="40000"><span>딤타오 스페셜, 2인 이상<small><mark>구성 확인 필요</mark></small></span><b>40,000원</b></label>
+<label><input type="checkbox" value="32000"><span>홍콩요리 세트<small>차슈청경채볶음, 라즈지, 마늘새우가리비찜</small></span><b>32,000원</b></label>
 </section>
 </form>
+<p style="margin:18px 0"><a href="#course"><b>코스요리도 있어요. 구경하러 가기</b></a></p>
 <div class="total" role="status" hidden><span></span><b></b></div>
 </div></section>
 
@@ -170,6 +181,14 @@ footer{background:var(--ink);color:#fff;padding-block:30px}
 <div><h2>우리 모임,<br>2층에서 해요</h2><p>가족 모임, 상견례, 회식까지 모두 환영해요.<br>전화 주시면 자리를 안내해 드릴게요.</p>
 <p>최대 인원 <mark>블로그에는 74석, 확인 필요</mark><br>룸 예약 방법 <mark>확인 필요</mark></p>
 <div class="btns" style="margin-top:24px"><a class="btn" href="tel:055-262-7771">단체 예약 전화하기</a></div></div>
+<div class="courses" id="course"><h3 style="grid-column:1/-1;font-size:30px">특별한 날엔 코스로 즐겨 보세요</h3>
+<div class="course"><h4>딤타오 프리미엄 코스</h4><b>1인 55,000원</b><dl>
+<div><dt>차</dt><dd>얼그레이티</dd></div>
+<div><dt>딤섬 6종</dt><dd>소룡포, 하가우, 부추새우, 새우창펀, 가지새우튀김, 마라크림딤섬</dd></div>
+<div><dt>요리 3종</dt><dd>청중농어, 흑초계, 주후장갈비조림</dd></div>
+<div><dt>식사</dt><dd>한 가지 골라 주세요</dd></div>
+<div><dt>디저트</dt><dd>계화푸딩</dd></div></dl></div>
+<div class="course"><h4>딤타오 스페셜</h4><b>1인 40,000원</b><p>딤섬부터 요리까지 한 상 푸짐하게 차려 드려요. 두 분부터 주문하실 수 있어요.</p><p><mark>구성 확인 필요</mark></p></div></div>
 </div></section>
 
 <section class="block" id="way"><div class="wrap"><h2 style="margin-bottom:8px">오시는 길</h2><p style="margin-bottom:26px">상남동 K빌딩에서 기다리고 있을게요.</p><div class="way">
