@@ -53,11 +53,17 @@ dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:800}
 
 /* Order sheet */
 .sheet{border:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;align-items:start}.sheet>div+div{border-left:2px solid var(--ink)}.sheet h3{background:var(--ink);color:#fff;padding:9px 16px}
-.sheet label{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;min-height:52px;padding:8px 16px;border-bottom:1px solid var(--line);cursor:pointer}
-.sheet label:has(:checked),.more{background:#fbf4ea}.sheet label:has(:checked){border-bottom-color:transparent}
-/* Picking a dish folds open its photo and description right under it. */
+.sheet section{display:grid;grid-template-columns:1fr auto}.sheet h3,.more{grid-column:1/-1}
+.sheet label{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;min-height:52px;padding:8px 4px 8px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.sheet label:has(:checked),.sheet label:has(:checked)+.open,.sheet label:has(:checked)+.open+.more{background:#fbf4ea}
+/* The arrow after each dish folds its photo and description open or shut, whether or not the dish is picked. */
+.open{width:48px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.open::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-25%) rotate(45deg);transition:transform .3s ease}
+.open[aria-expanded=true]::before{transform:translateY(25%) rotate(225deg)}
+@media(hover:hover){.open:hover{color:var(--red)}}
+.sheet label:has(+[aria-expanded=true]),.open[aria-expanded=true]{border-bottom-color:transparent}
 .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
-label:has(:checked)+.more{grid-template-rows:1fr;visibility:visible;border-bottom:1px solid var(--line);transition:grid-template-rows .3s ease}
+.open[aria-expanded=true]+.more{grid-template-rows:1fr;visibility:visible;border-bottom:1px solid var(--line);transition:grid-template-rows .3s ease}
 .more>div{overflow:hidden;display:grid;grid-template-columns:minmax(112px,40%) 1fr;gap:0 14px;align-items:center;padding-inline:54px 16px}
 .more>div>*{margin:2px 0 16px}.more p{font-size:15px;line-height:1.5}
 .pic{aspect-ratio:4/3;background:#efe5d6;display:grid;place-items:center;font-size:13px;overflow:hidden}.pic img{display:block;width:100%;height:100%;object-fit:cover}
@@ -89,7 +95,7 @@ footer{background:var(--ink);color:#fff;padding-block:30px}
 .facts dl{grid-template-columns:1fr 1fr}
 .dishes{grid-template-columns:1fr;gap:20px}.dishes li{grid-template-columns:132px 1fr;align-items:center;gap:18px}
 .sheet{grid-template-columns:1fr}.sheet>div+div{border-left:0}.more>div{padding-inline:16px}.slot{order:0}.courses,.eat ol{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sign svg{animation:none}.more{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sign svg{animation:none}.more,.open::before{transition:none}}
 </style>
 </head>
 <body>
@@ -147,45 +153,45 @@ footer{background:var(--ink);color:#fff;padding-block:30px}
 <form class="sheet" autocomplete="off">
 <div>
 <section><h3>딤섬</h3>
-<label><input type="checkbox" value="7900"><span>소룡포</span><b>7,900원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>얇은 피 안에 돼지고기 소와 뜨끈한 육즙이 가득해요.</p></div></div>
-<label><input type="checkbox" value="8900"><span>하가우</span><b>8,900원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>얇고 쫄깃한 피 속에 탱글한 새우가 들어 있어요.</p></div></div>
-<label><input type="checkbox" value="9500"><span>수정하가우</span><b>9,500원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>수정처럼 맑게 비치는 피 속에 새우를 넣었어요.</mark></p></div></div>
-<label><input type="checkbox" value="9500"><span>부추새우교자</span><b>9,500원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>쫀득한 피에 통새우와 향긋한 부추를 넣었어요.</p></div></div>
-<label><input type="checkbox" value="8500"><span>슈마이</span><b>8,500원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>돼지고기와 새우, 표고버섯을 넣어 빚었어요.</p></div></div>
-<label><input type="checkbox" value="7500"><span>마라잎교</span><b>7,500원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>얼얼하고 매콤한 마라 맛 딤섬이에요.</mark></p></div></div>
-<label><input type="checkbox" value="8900"><span>차슈바오</span><b>8,900원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>달콤짭짤한 차슈를 폭신한 찐빵에 넣었어요.</mark></p></div></div>
-<label><input type="checkbox" value="8900"><span>돼지갈비딤섬</span><b>8,900원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>양념한 돼지갈비를 찜기째 쪄 내 부드러워요.</mark></p></div></div>
-<label><input type="checkbox" value="8900"><span>벌집양딤섬</span><b>8,900원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>쫄깃한 소 벌집양을 양념해 쪄 냈어요.</mark></p></div></div>
-<label><input type="checkbox" value="8500"><span>새우춘권</span><b>8,500원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>바삭하게 튀긴 춘권 속에 새우를 넣었어요.</mark></p></div></div>
-<label><input type="checkbox" value="9900"><span>마라크림 딤섬<small><mark>가격 확인 필요</mark></small></span><b>9,900원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>매콤한 마라와 고소한 크림을 한 번에 즐겨요.</mark></p></div></div>
-<label><input type="checkbox" value="22000"><span>모듬딤섬 8개</span><b>22,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>여러 가지 딤섬을 골고루 맛볼 수 있어요.</mark></p></div></div>
+<label><input type="checkbox" value="7900"><span>소룡포</span><b>7,900원</b></label><button type="button" class="open" aria-expanded="false" aria-label="소룡포 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>얇은 피 안에 돼지고기 소와 뜨끈한 육즙이 가득해요.</p></div></div>
+<label><input type="checkbox" value="8900"><span>하가우</span><b>8,900원</b></label><button type="button" class="open" aria-expanded="false" aria-label="하가우 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>얇고 쫄깃한 피 속에 탱글한 새우가 들어 있어요.</p></div></div>
+<label><input type="checkbox" value="9500"><span>수정하가우</span><b>9,500원</b></label><button type="button" class="open" aria-expanded="false" aria-label="수정하가우 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>수정처럼 맑게 비치는 피 속에 새우를 넣었어요.</mark></p></div></div>
+<label><input type="checkbox" value="9500"><span>부추새우교자</span><b>9,500원</b></label><button type="button" class="open" aria-expanded="false" aria-label="부추새우교자 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>쫀득한 피에 통새우와 향긋한 부추를 넣었어요.</p></div></div>
+<label><input type="checkbox" value="8500"><span>슈마이</span><b>8,500원</b></label><button type="button" class="open" aria-expanded="false" aria-label="슈마이 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>돼지고기와 새우, 표고버섯을 넣어 빚었어요.</p></div></div>
+<label><input type="checkbox" value="7500"><span>마라잎교</span><b>7,500원</b></label><button type="button" class="open" aria-expanded="false" aria-label="마라잎교 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>얼얼하고 매콤한 마라 맛 딤섬이에요.</mark></p></div></div>
+<label><input type="checkbox" value="8900"><span>차슈바오</span><b>8,900원</b></label><button type="button" class="open" aria-expanded="false" aria-label="차슈바오 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>달콤짭짤한 차슈를 폭신한 찐빵에 넣었어요.</mark></p></div></div>
+<label><input type="checkbox" value="8900"><span>돼지갈비딤섬</span><b>8,900원</b></label><button type="button" class="open" aria-expanded="false" aria-label="돼지갈비딤섬 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>양념한 돼지갈비를 찜기째 쪄 내 부드러워요.</mark></p></div></div>
+<label><input type="checkbox" value="8900"><span>벌집양딤섬</span><b>8,900원</b></label><button type="button" class="open" aria-expanded="false" aria-label="벌집양딤섬 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>쫄깃한 소 벌집양을 양념해 쪄 냈어요.</mark></p></div></div>
+<label><input type="checkbox" value="8500"><span>새우춘권</span><b>8,500원</b></label><button type="button" class="open" aria-expanded="false" aria-label="새우춘권 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>바삭하게 튀긴 춘권 속에 새우를 넣었어요.</mark></p></div></div>
+<label><input type="checkbox" value="9900"><span>마라크림 딤섬<small><mark>가격 확인 필요</mark></small></span><b>9,900원</b></label><button type="button" class="open" aria-expanded="false" aria-label="마라크림 딤섬 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>매콤한 마라와 고소한 크림을 한 번에 즐겨요.</mark></p></div></div>
+<label><input type="checkbox" value="22000"><span>모듬딤섬 8개</span><b>22,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="모듬딤섬 8개 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>여러 가지 딤섬을 골고루 맛볼 수 있어요.</mark></p></div></div>
 </section>
 <section><h3>면</h3>
-<label><input type="checkbox" value="11000"><span>완탕면</span><b>11,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>맑은 국물에 새우 완탕과 면을 담았어요.</p></div></div>
-<label><input type="checkbox" value="11000"><span>매운완탕면</span><b>11,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>완탕면을 얼큰하고 매콤한 국물로 즐겨요.</mark></p></div></div>
-<label><input type="checkbox" value="12000"><span>차슈탕면</span><b>12,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>따끈한 국물 면 위에 차슈를 올렸어요.</mark></p></div></div>
-<label><input type="checkbox" value="14000"><span>광동식 돼지고기비빔면</span><b>14,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>광동식 양념에 돼지고기와 면을 비벼 먹어요.</mark></p></div></div>
-<label><input type="checkbox" value="24000"><span>해산물볶음면</span><b>24,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>여러 가지 해산물을 넣고 볶은 면이에요.</mark></p></div></div>
+<label><input type="checkbox" value="11000"><span>완탕면</span><b>11,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="완탕면 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>맑은 국물에 새우 완탕과 면을 담았어요.</p></div></div>
+<label><input type="checkbox" value="11000"><span>매운완탕면</span><b>11,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="매운완탕면 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>완탕면을 얼큰하고 매콤한 국물로 즐겨요.</mark></p></div></div>
+<label><input type="checkbox" value="12000"><span>차슈탕면</span><b>12,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="차슈탕면 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>따끈한 국물 면 위에 차슈를 올렸어요.</mark></p></div></div>
+<label><input type="checkbox" value="14000"><span>광동식 돼지고기비빔면</span><b>14,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="광동식 돼지고기비빔면 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>광동식 양념에 돼지고기와 면을 비벼 먹어요.</mark></p></div></div>
+<label><input type="checkbox" value="24000"><span>해산물볶음면</span><b>24,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="해산물볶음면 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>여러 가지 해산물을 넣고 볶은 면이에요.</mark></p></div></div>
 </section>
 </div>
 <div>
 <section><h3>밥</h3>
-<label><input type="checkbox" value="9000"><span>차슈계란볶음밥</span><b>9,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>차슈와 계란을 넣고 고슬고슬하게 볶았어요.</mark></p></div></div>
-<label><input type="checkbox" value="9000"><span>새우돼지고기볶음밥</span><b>9,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>새우와 돼지고기를 넣고 볶은 밥이에요.</mark></p></div></div>
-<label><input type="checkbox" value="12000"><span>광동식차슈덮밥</span><b>12,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>달콤짭짤한 차슈를 밥 위에 올렸어요.</mark></p></div></div>
-<label><input type="checkbox" value="8900"><span>연잎밥</span><b>8,900원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>연잎에 싸서 쪄 낸 찰밥이라 은은한 향이 나요.</mark></p></div></div>
+<label><input type="checkbox" value="9000"><span>차슈계란볶음밥</span><b>9,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="차슈계란볶음밥 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>차슈와 계란을 넣고 고슬고슬하게 볶았어요.</mark></p></div></div>
+<label><input type="checkbox" value="9000"><span>새우돼지고기볶음밥</span><b>9,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="새우돼지고기볶음밥 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>새우와 돼지고기를 넣고 볶은 밥이에요.</mark></p></div></div>
+<label><input type="checkbox" value="12000"><span>광동식차슈덮밥</span><b>12,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="광동식차슈덮밥 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>달콤짭짤한 차슈를 밥 위에 올렸어요.</mark></p></div></div>
+<label><input type="checkbox" value="8900"><span>연잎밥</span><b>8,900원</b></label><button type="button" class="open" aria-expanded="false" aria-label="연잎밥 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>연잎에 싸서 쪄 낸 찰밥이라 은은한 향이 나요.</mark></p></div></div>
 </section>
 <section><h3>요리</h3>
-<label><input type="checkbox" value="9500"><span>가지새우튀김</span><b>9,500원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>겉은 바삭, 속은 촉촉한 가지 사이에 새우를 넣었어요.</p></div></div>
-<label><input type="checkbox" value="11000"><span>완탕</span><b>11,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>새우 완탕만 넉넉하게 즐길 수 있어요.</mark></p></div></div>
-<label><input type="checkbox" value="9000"><span>청경채볶음</span><b>9,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>아삭한 청경채를 담백하게 볶았어요.</mark></p></div></div>
-<label><input type="checkbox" value="19000"><span>광동식 차슈청경채볶음</span><b>19,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>아삭한 청경채볶음에 차슈를 곁들였어요.</mark></p></div></div>
-<label><input type="checkbox" value="19000"><span>마늘새우가리비찜</span><b>19,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>가리비와 새우 위에 마늘을 올려 쪄 냈어요.</mark></p></div></div>
+<label><input type="checkbox" value="9500"><span>가지새우튀김</span><b>9,500원</b></label><button type="button" class="open" aria-expanded="false" aria-label="가지새우튀김 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>겉은 바삭, 속은 촉촉한 가지 사이에 새우를 넣었어요.</p></div></div>
+<label><input type="checkbox" value="11000"><span>완탕</span><b>11,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="완탕 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>새우 완탕만 넉넉하게 즐길 수 있어요.</mark></p></div></div>
+<label><input type="checkbox" value="9000"><span>청경채볶음</span><b>9,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="청경채볶음 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>아삭한 청경채를 담백하게 볶았어요.</mark></p></div></div>
+<label><input type="checkbox" value="19000"><span>광동식 차슈청경채볶음</span><b>19,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="광동식 차슈청경채볶음 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>아삭한 청경채볶음에 차슈를 곁들였어요.</mark></p></div></div>
+<label><input type="checkbox" value="19000"><span>마늘새우가리비찜</span><b>19,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="마늘새우가리비찜 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>가리비와 새우 위에 마늘을 올려 쪄 냈어요.</mark></p></div></div>
 </section>
 <section><h3>세트</h3>
-<label><input type="checkbox" value="13000"><span>딤타오 세트</span><b>13,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>딤섬 3종과 가지튀김에, 완탕면이나 차슈덮밥 중 하나를 골라요.</p></div></div>
-<label><input type="checkbox" value="29900"><span>평일 점심 BEST 2인 세트<small><mark>구성 확인 필요</mark></small></span><b>29,900원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>평일 점심에 둘이서 즐기기 좋은 세트예요.</mark></p></div></div>
-<label><input type="checkbox" value="32000"><span>홍콩요리 세트</span><b>32,000원</b></label><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>차슈청경채볶음, 라즈지, 마늘새우가리비찜을 한 번에 즐겨요.</p></div></div>
+<label><input type="checkbox" value="13000"><span>딤타오 세트</span><b>13,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="딤타오 세트 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>딤섬 3종과 가지튀김에, 완탕면이나 차슈덮밥 중 하나를 골라요.</p></div></div>
+<label><input type="checkbox" value="29900"><span>평일 점심 BEST 2인 세트<small><mark>구성 확인 필요</mark></small></span><b>29,900원</b></label><button type="button" class="open" aria-expanded="false" aria-label="평일 점심 BEST 2인 세트 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p><mark>평일 점심에 둘이서 즐기기 좋은 세트예요.</mark></p></div></div>
+<label><input type="checkbox" value="32000"><span>홍콩요리 세트</span><b>32,000원</b></label><button type="button" class="open" aria-expanded="false" aria-label="홍콩요리 세트 사진과 설명 보기"></button><div class="more"><div><span class="pic"><mark>사진 자리</mark></span><p>차슈청경채볶음, 라즈지, 마늘새우가리비찜을 한 번에 즐겨요.</p></div></div>
 </section>
 </div>
 </form>
@@ -215,16 +221,21 @@ footer{background:var(--ink);color:#fff;padding-block:30px}
 <nav class="bar" aria-label="빠른 연결"><a href="tel:055-262-7771">전화</a><a href="#way">오시는 길</a><a href="https://m.place.naver.com/restaurant/1305791296/home">네이버 예약</a></nav>
 <script>
 {
-const sheet=document.querySelector('.sheet'),total=document.querySelector('.total');
-sheet.addEventListener('change',e=>{
+const sheet=document.querySelector('.sheet'),total=document.querySelector('.total'),bar=document.querySelector('.bar');
+sheet.addEventListener('change',()=>{
 const picked=[...sheet.querySelectorAll('input:checked')],sum=picked.reduce((s,i)=>s+Number(i.value),0);
 total.hidden=picked.length===0;
 total.querySelector('span').textContent=`${picked.length}가지 골랐어요`;
 total.querySelector('b').textContent=`모두 ${sum.toLocaleString('ko-KR')}원`;
-// If the dish's photo opened behind the total bar, scroll just enough to show it.
-const more=e.target.closest('label').nextElementSibling;
-if(e.target.checked&&more)setTimeout(()=>{
-const hidden=more.getBoundingClientRect().bottom-total.getBoundingClientRect().top+12;
+});
+sheet.addEventListener('click',e=>{
+const open=e.target.closest('.open');if(!open)return;
+const on=open.getAttribute('aria-expanded')!=='true';
+open.setAttribute('aria-expanded',on);
+// If the photo opened behind the total or the bottom bar, scroll just enough to show it.
+if(on)setTimeout(()=>{
+const edge=Math.min(innerHeight,...[total,bar].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect().top));
+const hidden=open.nextElementSibling.getBoundingClientRect().bottom-edge+12;
 if(hidden>0)scrollBy(0,hidden);
 },320);
 });
