@@ -56,7 +56,7 @@ dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:800}
 .sheet section{display:grid;grid-template-columns:1fr auto}.sheet h3,.more{grid-column:1/-1}
 .sheet label{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;min-height:52px;padding:8px 4px 8px 16px;border-bottom:1px solid var(--line);cursor:pointer}
 .sheet label:has(:checked),.sheet label:has(:checked)+.open,.sheet label:has(:checked)+.open+.more{background:#fbf4ea}
-/* The arrow after each dish folds its photo and description open or shut, whether or not the dish is picked. */
+/* Picking a dish folds its photo and description open and unpicking folds them shut; the arrow after it opens or shuts them at any time. */
 .open{width:48px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .open::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-25%) rotate(45deg);transition:transform .3s ease}
 .open[aria-expanded=true]::before{transform:translateY(25%) rotate(225deg)}
@@ -222,22 +222,25 @@ footer{background:var(--ink);color:#fff;padding-block:30px}
 <script>
 {
 const sheet=document.querySelector('.sheet'),total=document.querySelector('.total'),bar=document.querySelector('.bar');
-sheet.addEventListener('change',()=>{
+// Open or shut a dish's photo. If it opens behind the total or the bottom bar, scroll just enough to show it.
+const show=(arrow,on)=>{
+arrow.setAttribute('aria-expanded',on);
+if(on)setTimeout(()=>{
+const edge=Math.min(innerHeight,...[total,bar].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect().top));
+const hidden=arrow.nextElementSibling.getBoundingClientRect().bottom-edge+12;
+if(hidden>0)scrollBy(0,hidden);
+},320);
+};
+sheet.addEventListener('change',e=>{
 const picked=[...sheet.querySelectorAll('input:checked')],sum=picked.reduce((s,i)=>s+Number(i.value),0);
 total.hidden=picked.length===0;
 total.querySelector('span').textContent=`${picked.length}가지 골랐어요`;
 total.querySelector('b').textContent=`모두 ${sum.toLocaleString('ko-KR')}원`;
+show(e.target.closest('label').nextElementSibling,e.target.checked);
 });
 sheet.addEventListener('click',e=>{
-const open=e.target.closest('.open');if(!open)return;
-const on=open.getAttribute('aria-expanded')!=='true';
-open.setAttribute('aria-expanded',on);
-// If the photo opened behind the total or the bottom bar, scroll just enough to show it.
-if(on)setTimeout(()=>{
-const edge=Math.min(innerHeight,...[total,bar].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect().top));
-const hidden=open.nextElementSibling.getBoundingClientRect().bottom-edge+12;
-if(hidden>0)scrollBy(0,hidden);
-},320);
+const arrow=e.target.closest('.open');
+if(arrow)show(arrow,arrow.getAttribute('aria-expanded')!=='true');
 });
 }
 </script>
