@@ -29,9 +29,12 @@ ALLOWED: dict[str, frozenset[str]] = {
             "dimtao-changwon@users.noreply.github.com",  # the store's commit address
             "noreply@anthropic.com",  # Claude's commit and co-author address
             "noreply@github.com",  # GitHub's committer on a web merge
+            # The store manager's GitHub account, the author of her merged pull requests.
+            "371351775+ssm1977@users.noreply.github.com",
         }
     ),
-    "identity-name": frozenset({"딤타오 창원점", "Claude", "GitHub"}),
+    # "ssm1977" is the store manager's GitHub account (owner's go, 2026-12-20).
+    "identity-name": frozenset({"딤타오 창원점", "Claude", "GitHub", "ssm1977"}),
     # The store's two listed numbers (KakaoMap, 다이닝코드), as digits.
     "phone": frozenset({"0552627771", "050714915105"}),
     "resident-number": frozenset(),
@@ -45,7 +48,7 @@ ALLOWED: dict[str, frozenset[str]] = {
     "private-link": frozenset(),
     "local-path": frozenset(),
     # The store's GitHub organization, and the gitleaks release URL in CI.
-    "github-account": frozenset({"dimtao-changwon", "gitleaks"}),
+    "github-account": frozenset({"dimtao-changwon", "gitleaks", "ssm1977"}),
     "image-metadata": frozenset(),
 }
 

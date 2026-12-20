@@ -433,3 +433,8 @@ def test_history_reads_extra_commit_header_lines(repo: Path) -> None:
     assert [str(f) for f in scan.scan_history(repo, NO_TERMS)] == [
         f"commit {forged[:12]} header:1: email"
     ]
+
+
+def test_store_manager_account_is_an_allowed_author() -> None:
+    ident = "ssm1977 <371351775+ssm1977@users.noreply.github.com> 1766200000 +0900"
+    assert scan.scan_identity("commit x author", ident, NO_TERMS) == []
