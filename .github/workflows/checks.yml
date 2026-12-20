@@ -1,0 +1,77 @@
+# After every push to any branch: the tests, then the same personal-data and secret scan as
+# .githooks/pre-push. The rule on main requires the job "checks" to pass before a pull request merges.
+# No pull_request trigger, because pull requests from forks get no secrets.
+# Actions are pinned by commit, so a moved tag cannot change what runs beside the word list.
+name: checks
+on:
+  push:
+  # A commit message with a skip-CI tag stops the push run, so main is also scanned daily.
+  schedule:
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.11'
+      - name: Install gitleaks
+        run: |
+          set -eu
+          .githooks/install-gitleaks.sh "$RUNNER_TEMP/gitleaks"
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      # The fake key joins its two parts at run time, so the repo never holds it.
+      - name: Self-test gitleaks on a fake key
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/gitleaks-selftest"
+          mkdir -p "$dir"
+          prefix='ghp_'
+          body='Fq7Lm2Zx9Rt4Wv6Bn8Kc3Hd5Jp1Gs0Ya7Ue2'
+          printf 'value = %s%s\n' "$prefix" "$body" > "$dir/fake-key.txt"
+          code=0
+          gitleaks dir --exit-code 42 --redact --no-banner "$dir" || code=$?
+          if [ "$code" -ne 42 ]; then
+            echo "gitleaks self-test: expected exit code 42 on the fake key, got $code" >&2
+            exit 1
+          fi
+      - name: Run the tests
+        run: |
+          set -eu
+          python -m pip install pytest==7.4.0
+          python -m pytest tests
+      - name: Scan every ref for personal data and secrets
+        run: .githooks/pre-push < /dev/null
+
+  # The owner's private word list lives in the environment "pii-check", which only main can use,
+  # so no other branch can read it. GitHub Pages publishes main before this ends: a red run
+  # means the data is already public, so tell the owner at once.
+  private-terms:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pii-check
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Scan main against the private word list
+        env:
+          PRIVATE_TERMS: ${{ secrets.DIMTAO_PRIVATE_TERMS }}
+        run: |
+          set -eu
+          if [ -z "$PRIVATE_TERMS" ]; then
+            echo "the secret DIMTAO_PRIVATE_TERMS of the environment pii-check is missing or empty" >&2
+            exit 1
+          fi
+          printf '%s\n' "$PRIVATE_TERMS" > "$RUNNER_TEMP/private-terms.txt"
+          # Only main is scanned against the list. A finding prints the line it is on, so a
+          # scan of other branches would let their author test guesses against the list.
+          git for-each-ref --format='%(refname)' | grep -vxE 'refs/(heads|remotes/origin)/main' \
+            | while read -r ref; do git update-ref -d "$ref"; done
+          python3 -m pii_check --private-terms "$RUNNER_TEMP/private-terms.txt" history

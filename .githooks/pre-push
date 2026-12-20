@@ -1,0 +1,33 @@
+#!/bin/sh
+# Blocks a push while any ref holds personal data (pii_check) or a secret (gitleaks).
+# CI runs this same file after each push. Enable once per clone: git config core.hooksPath .githooks
+set -eu
+hook=pre-push
+. "$(dirname "$0")/lib.sh"
+
+# git lists what the push sends on stdin: local ref, local commit, remote ref, remote commit.
+# The scans below read every branch and tag, so a commit that is on none of them is refused.
+while read -r _ sent _ _; do
+  case $sent in
+    *[!0]*) ;;
+    *) continue ;; # all zeros: the push deletes a ref
+  esac
+  if [ -z "$(git for-each-ref --count=1 --contains "$sent")" ]; then
+    echo "$hook: a pushed commit is on no branch or tag, so the scans do not cover it; push a branch" >&2
+    exit 1
+  fi
+done
+
+run_pii_check history
+# gitleaks logs a git error and exits 0, so git checks the options first and the log is read after.
+git log --all --diff-merges=first-parent --text -p -U0 > /dev/null
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+code=0
+gitleaks git --log-opts="--all --diff-merges=first-parent --text" --redact --no-banner --ignore-gitleaks-allow . 2> "$log" || code=$?
+cat "$log" >&2
+if grep -q '\[git\]' "$log"; then
+  echo "$hook: git reported an error inside gitleaks, so the secret scan is incomplete" >&2
+  exit 1
+fi
+exit "$code"

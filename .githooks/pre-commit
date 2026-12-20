@@ -1,0 +1,9 @@
+#!/bin/sh
+# Blocks a commit that would add a secret (gitleaks) or personal data (pii_check).
+# Enable once per clone: git config core.hooksPath .githooks
+set -eu
+hook=pre-commit
+. "$(dirname "$0")/lib.sh"
+
+gitleaks git --pre-commit --redact --staged --verbose --no-banner --ignore-gitleaks-allow
+run_pii_check staged

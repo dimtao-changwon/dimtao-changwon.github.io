@@ -1,0 +1,5 @@
+# GitHub Pages builds this repo with Jekyll; these paths are tooling, not pages of the site.
+exclude:
+  - pii_check
+  - tests
+  - README.md
